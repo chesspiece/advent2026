@@ -4,7 +4,7 @@ from functools import reduce
 from itertools import islice
 
 
-def day1_part1() -> None:
+def day1_part1_part2() -> None:
     ROOT_IDX = 0
     ID_IDX = 1
     COUNTER_IDX = 0
@@ -26,7 +26,3 @@ def day1_part1() -> None:
             heapq.heapreplace_max(h2, (counter, id))
     print(reduce(lambda acc, tpl: acc * tpl[ID_IDX], h, 1))
     print(reduce(lambda acc, tpl: acc * tpl[ID_IDX], h2, 1))
-
-
-def day1_part2() -> None:
-    pass
