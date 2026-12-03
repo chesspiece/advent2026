@@ -15,11 +15,16 @@ def day1_part1() -> None:
                 id_counter[id] += 1
     entries = ((counter, id) for id, counter in id_counter.items())
     h: list[tuple[int, int]] = list(islice(entries, 3))
+    h2 = h.copy()
     heapq.heapify(h)
+    heapq.heapify_max(h2)
     for counter, id in entries:
         if counter > h[ROOT_IDX][COUNTER_IDX]:
             heapq.heapreplace(h, (counter, id))
+        if counter < h2[ROOT_IDX][COUNTER_IDX]:
+            heapq.heapreplace_max(h2, (counter, id))
     print(h[0][ID_IDX] * h[1][ID_IDX] * h[2][ID_IDX])
+    print(h2[0][ID_IDX] * h2[1][ID_IDX] * h2[2][ID_IDX])
 
 
 def day1_part2() -> None:

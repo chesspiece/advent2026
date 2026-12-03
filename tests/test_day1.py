@@ -27,10 +27,12 @@ SAMPLE_INPUT = """57
 """
 
 
-def test_day1_part1_prints_sample_answer(capsys: pytest.CaptureFixture[str], mocker: MockerFixture) -> None:
+def test_day1_part1_prints_sample_answer(
+    capsys: pytest.CaptureFixture[str], mocker: MockerFixture
+) -> None:
     mocker.patch("builtins.open", mocker.mock_open(read_data=SAMPLE_INPUT))
     result = day1_part1()
 
     captured = capsys.readouterr()
     assert result is None
-    assert captured.out == "186276\n"
+    assert captured.out == "186276\n193050\n"
