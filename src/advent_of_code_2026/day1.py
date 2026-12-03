@@ -1,5 +1,6 @@
 import heapq
 from collections import defaultdict
+from functools import reduce
 from itertools import islice
 
 
@@ -23,8 +24,8 @@ def day1_part1() -> None:
             heapq.heapreplace(h, (counter, id))
         if counter < h2[ROOT_IDX][COUNTER_IDX]:
             heapq.heapreplace_max(h2, (counter, id))
-    print(h[0][ID_IDX] * h[1][ID_IDX] * h[2][ID_IDX])
-    print(h2[0][ID_IDX] * h2[1][ID_IDX] * h2[2][ID_IDX])
+    print(reduce(lambda acc, tpl: acc * tpl[ID_IDX], h, 1))
+    print(reduce(lambda acc, tpl: acc * tpl[ID_IDX], h2, 1))
 
 
 def day1_part2() -> None:
