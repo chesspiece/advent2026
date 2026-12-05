@@ -1,11 +1,10 @@
 from advent_of_code_2026.day1 import day1_part1_part2
-from advent_of_code_2026.day2 import day2_part1
-
+from advent_of_code_2026.day2 import day2_part1_part2
 
 if __name__ == "__main__":
     days_dict = {
         1: [day1_part1_part2],
-        2: [day2_part1],
+        2: [day2_part1_part2],
     }
     choosen_day = int(input().strip())
     try:
