@@ -2,6 +2,7 @@ from pathlib import Path
 from unittest.mock import mock_open, patch
 
 import pytest
+
 from advent_of_code_2026.day4 import day4_part1
 
 SAMPLE_INPUT = """\
